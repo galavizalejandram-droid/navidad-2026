@@ -210,7 +210,7 @@ function sha256(msg){
 }
 const utf8=s=>new TextEncoder().encode(s);
 const hex=u=>Array.from(u,x=>x.toString(16).padStart(2,'0')).join('');
-const norm=c=>c.normalize('NFD').replace(/\p{M}/gu,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const norm=c=>c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 
 function descifrar(p, codigo){
   const c=norm(codigo);
